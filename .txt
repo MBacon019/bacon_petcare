@@ -1,0 +1,17 @@
+CREATE USER petcare_user WITH PASSWORD 'admin123';
+CREATE DATABASE petcare_db OWNER petcare_user;
+
+\c petcare_db
+
+ALTER SCHEMA public OWNER TO petcare_user;
+GRANT ALL ON SCHEMA public TO petcare_user;
+GRANT CREATE ON SCHEMA public TO petcare_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER petcare_user IN SCHEMA public
+GRANT ALL ON TABLES TO petcare_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER petcare_user IN SCHEMA public
+GRANT ALL ON SEQUENCES TO petcare_user;
+
+ALTER DEFAULT PRIVILEGES FOR USER petcare_user IN SCHEMA public
+GRANT ALL ON FUNCTIONS TO petcare_user;
